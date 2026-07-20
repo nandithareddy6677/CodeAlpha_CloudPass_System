@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model BusPass {
+  id          Int      @id @default(autoincrement())
+  fullName    String
+  email       String
+  college     String
+  passType    String
+  source      String
+  destination String
+  passNumber  String   @unique
+  validFrom   DateTime
+  validUntil  DateTime
+  createdAt   DateTime @default(now())
+}
